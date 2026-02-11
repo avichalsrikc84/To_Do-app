@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ToDo App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <div class="max-w-6xl mx-auto px-4 py-10">
+
+    <!-- MAIN GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+
+      <!-- LEFT PANEL -->
+      <div class="md:col-span-1">
+        <h1 class="text-5xl font-bold leading-tight">
+          My<br>
+          To-<br>
+          Do
+        </h1>
+
+        <p class="text-slate-400 mt-4">
+          Hello,<br>
+          <span class="text-white font-semibold">{{ request.user.username }}</span> 👋
+        </p>
+
+        <!-- Logout -->
+        <form method="POST" action="{% url 'logout' %}" class="mt-6">
+          {% csrf_token %}
+          <button type="submit"
+            class="bg-slate-800 hover:bg-slate-700 px-5 py-3 rounded-xl font-semibold w-full">
+            Logout
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="md:col-span-2 space-y-6">
+
+        <!-- Add Task -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <form method="POST" class="flex flex-col sm:flex-row gap-3">
+            {% csrf_token %}
+            <input
+              type="text"
+              name="title"
+              placeholder="Write a new task..."
+              required
+              class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 outline-none focus:border-indigo-500"
+            >
+            <button
+              type="submit"
+              class="bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-xl font-semibold"
+            >
+              Add
+            </button>
+          </form>
+        </div>
+
+        <!-- Tasks -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          {% for task in tasks %}
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md">
+
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  {% if task.is_done %}
+                    <div class="w-3 h-3 rounded-full bg-green-500 mt-2"></div>
+                  {% else %}
+                    <div class="w-3 h-3 rounded-full bg-yellow-400 mt-2"></div>
+                  {% endif %}
+
+                  <div>
+                    <p class="{% if task.is_done %}text-slate-400 line-through{% else %}text-white{% endif %} font-semibold">
+                      {{ task.title }}
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-1">
+                      {% if task.is_done %}Completed{% else %}Pending{% endif %}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-2">
+                  <a href="{% url 'task-toggle' task.id %}"
+                    class="px-3 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700">
+                    {% if task.is_done %}Undo{% else %}Done{% endif %}
+                  </a>
+
+                  <a href="{% url 'task-edit' task.id %}"
+                    class="px-3 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700">
+                    Edit
+                  </a>
+
+                  <a href="{% url 'task-delete' task.id %}"
+                    class="px-3 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700">
+                    Delete
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          {% empty %}
+            <div class="sm:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-slate-400">
+              No tasks yet. Add your first one 🚀
+            </div>
+          {% endfor %}
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

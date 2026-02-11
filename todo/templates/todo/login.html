@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-xl">
+
+    <h1 class="text-3xl font-bold mb-2">Login</h1>
+    <p class="text-slate-400 mb-6">Login to manage your tasks</p>
+
+    <form method="POST" class="space-y-4">
+      {% csrf_token %}
+
+      <div class="space-y-2">
+        <label class="text-sm text-slate-300">Username</label>
+        {{ form.username }}
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-sm text-slate-300">Password</label>
+        {{ form.password }}
+      </div>
+
+      <button type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-700 px-4 py-3 rounded-xl font-semibold">
+        Login
+      </button>
+    </form>
+
+  </div>
+
+  <style>
+    input{
+      width: 100%;
+      background: rgb(2 6 23);
+      border: 1px solid rgb(30 41 59);
+      padding: 12px 14px;
+      border-radius: 12px;
+      outline: none;
+    }
+    input:focus{
+      border-color: rgb(99 102 241);
+    }
+  </style>
+
+</body>
+</html>
