@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Delete List</title>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#050B18] via-[#060E24] to-[#0A1638] text-white">
+
+  <div class="max-w-lg w-full p-10 rounded-3xl bg-white/5 border border-white/10 shadow-xl backdrop-blur-xl">
+    <h1 class="text-2xl font-bold mb-4 text-red-400">Delete List?</h1>
+
+    <p class="text-gray-300 mb-6">
+      Are you sure you want to delete:
+      <span class="font-semibold text-white">{{ object.name }}</span> ?
+    </p>
+
+    <p class="text-sm text-gray-400 mb-8">
+      ⚠️ All tasks inside this list will also be deleted permanently.
+    </p>
+
+    <form method="POST" class="flex gap-4">
+      {% csrf_token %}
+
+      <button type="submit"
+              class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 transition font-semibold shadow-lg">
+        Yes, Delete
+      </button>
+
+      <a href="{% url 'lists' %}"
+         class="flex-1 text-center py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition font-semibold">
+        Cancel
+      </a>
+    </form>
+  </div>
+
+</body>
+</html>

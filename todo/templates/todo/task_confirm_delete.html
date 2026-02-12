@@ -21,7 +21,8 @@
         Yes, Delete
       </button>
 
-      <a href="{% url 'task-list' %}"
+    <a href="{% url 'task-list' object.todo_list.id %}"
+
         class="flex-1 text-center bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl font-semibold">
         Cancel
       </a>
